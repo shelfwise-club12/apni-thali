@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apni Thali: Indian food for your health and region</title>
+<meta name="claude:search" content="An Indian recipe website with filters for diabetes, PCOS, Jain, vegan, vegetarian, non-veg and dairy-free, plus Patna delivery and a next-city poll. Visitors build a day’s thali, find recipes from ingredients at home, scale servings for students or families, and try a demo meal delivery order.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2ec;--card:#fff;--ink:#17261d;--mute:#526357;--leaf:#1f6b43;--on:#fff;--hal:#e9a51b;--line:#cbd6cc;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101813;--card:#19241d;--ink:#e9f0ea;--mute:#a2b3a7;--leaf:#6fcf97;--on:#0d1a12;--line:#304036}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101813;--card:#19241d;--ink:#e9f0ea;--mute:#a2b3a7;--leaf:#6fcf97;--on:#0d1a12;--line:#304036}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.15;margin:0 0 8px}h1{font-size:clamp(2rem,6vw,3.4rem);color:var(--leaf)}h2{margin-top:36px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:center}
+.thali{position:relative;aspect-ratio:1;width:100%;max-width:390px;margin:auto;border-radius:50%;background:radial-gradient(circle,#e4e8e9 55%,#aab4b7 68%,#f5f7f7 72%,#98a3a6)}
+.kat{position:absolute;width:31%;height:31%;border-radius:50%;border:5px solid #cfd6d8;background:var(--hal);color:#17261d;font:600 .78rem/1.15 Mukta,sans-serif;padding:4px;cursor:pointer;overflow:hidden}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px}button{cursor:pointer}
+button.go,button[aria-pressed=true]{background:var(--leaf);color:var(--on);border-color:var(--leaf)}:focus-visible{outline:3px solid var(--hal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.card small{color:var(--mute)}.card button{margin-top:auto}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(520px,94vw);max-height:85vh}
+input{width:100%}p{max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div>
+<h1>Apni Thali</h1>
+<p>Indian food that fits your health, your beliefs and your beliefs. Home delivery in Patna only, for now.</p>
+<div class="row">
+<select id="health" aria-label="Health need"><option value="">Any health need</option><option value="d">Diabetes-friendly</option><option value="p">PCOS-friendly</option></select>
+<select id="diet" aria-label="Diet"><option value="">Any diet</option><option value="v">Vegetarian</option><option value="g">Vegan</option><option value="n">Non-veg</option><option value="j">Jain</option></select>
+<select id="home" aria-label="Household"><option value="1">Student (amounts as written)</option><option value="2">Family (double amounts)</option></select>
+<label><input type="checkbox" id="nd" style="width:auto"> Non-dairy</label>
+</div>
+<div class="row"><button class="go" id="shuffle">Serve another thali</button></div>
+<small>Tap a bowl to open its recipe.</small>
+</div>
+<div class="thali" id="thali" aria-label="Your thali for the day"></div>
+</section>
+
+<h2>Recipes</h2>
+<div class="row" id="meals"></div>
+<div class="grid" id="list"></div>
+
+<h2>Recipe generator</h2>
+<p>Pick what you have at home. You’ll get the closest match that also follows your filters above.</p>
+<div class="row" id="pantry"></div>
+<button class="go" id="gen">Find my recipe</button>
+<div id="genout" class="grid" style="margin-top:12px" aria-live="polite"></div>
+
+<h2>Which city should we deliver to next?</h2>
+<div class="card"><span>We deliver only in Patna now. Vote for the next city; you can change your vote.</span><div class="row" id="cities"></div><input id="other" maxlength="30" placeholder="Or type another city and press Enter" aria-label="Another city"><div id="tally" aria-live="polite">Loading votes…</div></div>
+<h2>Plans</h2>
+<div class="grid">
+<div class="card"><h3>Free</h3><span>All recipes, filters and the generator.</span></div>
+<div class="card"><h3>Plus, ₹149 a month</h3><span>Planned: weekly meal plans, grocery lists and dietitian-reviewed menus.</span><button class="go" id="plus">Try Plus checkout</button></div>
+</div>
+
+<h2>Home delivery in Patna</h2>
+<div class="card" id="cart"></div>
+<p><small>This is a prototype: payments and delivery are demos, and prices are samples. Health labels are general guidance that no dietitian has reviewed. If you have diabetes, PCOS or another condition, check your food plan with your doctor or dietitian. Jain practices vary, so follow your own.</small></p>
+</main>
+<dialog id="dlg"><div id="body"></div><div class="row"><button id="close">Close</button></div></dialog>
+<script>
+// name | meal | region | flags: n non-veg, j Jain, m dairy, d diabetes, p PCOS | minutes | ingredients for one | method
+const R=`Moong dal and paneer stuffed chilla|Breakfast|pdk|25|1 cup soaked yellow moong dal;100 g grated low-fat paneer;0.5 cup chopped spinach;Ginger, green chilli, cumin;1 tsp mustard oil|Grind soaked dal with ginger and chilli. Spread thin on a hot tawa, stuff with spiced paneer and spinach, fold and serve with mint chutney.
+Ragi and lauki upma|Breakfast|pdjvfk|20|1 cup coarse ragi rava;0.5 cup grated lauki;2 tbsp roasted peanuts;2.5 cups warm water;1 tsp oil;Curry leaves, mustard seeds, green chilli, lemon|Roast ragi 3 minutes. Temper seeds, leaves and chilli, sauté lauki 2 minutes. Add water and ragi, cover on low for 6 minutes. Finish with peanuts and lemon.
+Egg and kala chana sprout bowl|Breakfast|pdnfh|15|2 boiled eggs;0.5 cup steamed kala chana sprouts;Cucumber, tomato, roasted cumin, black salt, lemon|Toss warm sprouts with vegetables, cumin and lemon. Top with sliced eggs. Time assumes sprouts and eggs are ready.
+Sattu jowar roti thali|Lunch|pdvfk|45|1 cup jowar flour;0.5 cup sattu (roasted chana flour);Ajwain, lemon, green chilli, mustard oil;Masoor dal and parwal|Knead jowar with warm water, stuff with spiced sattu and roast. Serve 2 rotis with a katori of dal and lightly sautéed parwal.
+Jain palak paneer with bajra roti|Lunch|pdjk|35|2 cups spinach;120 g paneer;Tomato purée, hing, cumin, kasuri methi;Bajra flour;1 tsp ghee|Blanch and blend spinach. Temper hing and cumin, cook tomato, add spinach and paneer, simmer 5 minutes. Serve with 2 bajra rotis.
+Chicken, dal and brown rice bowl|Lunch|pdnf|40|150 g boneless chicken breast;0.5 cup cooked brown rice;Lemon and turmeric marinade;Yellow dal;Cucumber and carrot salad;1 tsp oil|Marinate the chicken, pan-grill until cooked through, and serve over rice with dal and salad.
+Peri-peri pudina makhana|Snack|pdjvfkh|10|2 cups phool makhana;1 tsp cold-pressed oil;Dried mint, black salt, cumin, chilli powder|Slow-roast makhana about 8 minutes until crisp. Add oil, toss with spices off the heat.
+Moong and sweet corn bhel|Snack|pjvfh|15|1 cup steamed green moong;2 tbsp boiled sweet corn;Cucumber, tomato, coriander;Unsweetened tamarind-date water, chaat masala|Mix just before serving so it stays crunchy.
+Tandoori tofu and capsicum skewers|Snack|pdvfk|30|150 g firm tofu;1 cup diced capsicum;1 tbsp besan;Peanut or almond curd, turmeric, garam masala, lemon|Marinate 15 minutes, then pan-sear until golden.
+Vegetable daliya khichdi|Dinner|pdk|30|0.5 cup roasted daliya;0.5 cup yellow moong dal;Beans, cauliflower, lauki;3.5 cups water;1 tsp ghee;Cumin, turmeric, hing|Pressure cook daliya, dal, vegetables and water for 3 whistles. Finish with a cumin and hing tempering.
+Jain methi besan chilla|Dinner|pdjvf|25|1 cup besan;0.5 cup chopped methi leaves;Ajwain, turmeric;Fresh coconut, roasted chana dal, curry leaves|Whisk besan, methi and spices with water and cook thin on a tawa. Grind coconut, chana dal and curry leaves into chutney.
+Egg bhurji ragi roti wrap|Dinner|pdnfk|20|2 whole eggs;1 egg white;Tomato, capsicum, coriander, turmeric, pepper;1 ragi-wheat roti;1 tsp oil|Scramble eggs with vegetables, roll in the warm roti and serve with green chutney.
+Makhana kheer without sugar|Dessert|pdk|20|1 cup roasted makhana;2 cups toned milk;4 almonds;Cardamom, saffron;Stevia to taste|Crush half the makhana. Simmer all of it in milk 12 minutes. Off the heat, add cardamom, saffron, almonds and stevia.
+Coconut almond chia pudding|Dessert|pdjvfk|185|3 tbsp chia seeds;1 cup unsweetened thin coconut milk;Cinnamon, sliced almonds, monk fruit sweetener|Whisk together and chill at least 3 hours. Top with toasted almonds.
+Dark chocolate chana bark|Dessert|pjvf|30|100 g 85% dark chocolate (check the label for milk);0.25 cup roasted chana;2 tbsp pumpkin seeds;Sea salt|Spread melted chocolate on parchment, scatter the rest, freeze 20 minutes and break into pieces.`.split("\n").map((l,i)=>{const[n,meal,f,t,ing,how]=l.split("|");return{i,n,meal,f,t:+t,ing:ing.split(";"),how}});
+const M=["Breakfast","Lunch","Snack","Dinner","Dessert"],$=id=>document.getElementById(id);
+let meal="All",cart=[],have=new Set,turn=0;
+const ok=r=>{const h=$("health").value,d=$("diet").value;return(!h||r.f.includes(h))&&(d!="v"||!r.f.includes("n"))&&(d!="g"||r.f.includes("v"))&&(d!="j"||r.f.includes("j"))&&(!$("nd").checked||r.f.includes("f"))};
+const rank=a=>a.sort((x,y)=>($("diet").value=="n"?y.f.includes("n")-x.f.includes("n"):0)||($("home").value=="1"?y.f.includes("h")-x.f.includes("h"):0));
+const card=(r,x="")=>`<div class="card"><h3>${r.n}</h3><small>${r.meal}, ${r.t} min, ${r.f.includes("n")?"non-veg":"veg"}${r.f.includes("f")?", dairy-free":""}${r.f.includes("k")?", delivery":""}</small>${x}<button data-r="${r.i}">View recipe</button></div>`;
+function draw(){
+const all=rank(R.filter(ok));
+$("meals").innerHTML=["All",...M].map(m=>`<button data-m="${m}" aria-pressed="${m==meal}">${m}</button>`).join("");
+$("list").innerHTML=all.filter(r=>meal=="All"||r.meal==meal).map(r=>card(r)).join("")||"<p>No recipe matches all of these yet. Remove one filter.</p>";
+const pos=[[34,5],[64,27],[53,62],[15,62],[4,27]];
+$("thali").innerHTML=M.map((m,k)=>{const a=all.filter(r=>r.meal==m),r=a[turn%a.length];return`<button class="kat" style="left:${pos[k][0]}%;top:${pos[k][1]}%" ${r?`data-r="${r.i}"`:"disabled"}>${m}<br><span style="font-weight:400">${r?r.n:"No match"}</span></button>`}).join("");
+}
+const items=["moong dal","sattu","ragi","jowar","daliya","besan","egg","chicken","paneer","tofu","spinach","methi","lauki","tomato","peanuts","makhana","coconut","chana","milk"];
+$("pantry").innerHTML=items.map(x=>`<button data-p="${x}" aria-pressed="false">${x}</button>`).join("");
+function drawCart(){
+$("cart").innerHTML=cart.length?cart.map((c,k)=>`<span>${c.n}, ${c.s} batch(es), ₹${c.s*120} <button data-x="${k}">Remove</button></span>`).join("")+`<strong>Total ₹${cart.reduce((a,c)=>a+c.s*120,0)}</strong><button class="go" id="order">Continue to delivery</button>`:"<span>Your order is empty. Open a recipe and choose “Add to delivery”.</span>";
+}
+function open(html){$("body").innerHTML=html;$("dlg").showModal()}
+function recipe(r){const s=+$("home").value;open(`<h2 style="margin:0">${r.n}</h2><p>${s>1?"Double amounts":"Amounts as written"}, about ${r.t} minutes</p><ul>${r.ing.map(x=>x.replace(/^[\d.]+/,n=>+(n*s).toFixed(2))).map(x=>`<li>${x}</li>`).join("")}</ul><p>${r.how}</p>${r.f.includes("k")?`<button class="go" data-add="${r.i}">Add to delivery</button>`:"<small>Recipe only, not available for delivery.</small>"}`)}
+function checkout(title,address){open(`<h2>${title}</h2>${address?'<p><input id="nm" placeholder="Name" aria-label="Name"></p><p><input id="ad" placeholder="Patna address with pincode" aria-label="Patna address with pincode"></p>':""}<p><select aria-label="Payment method"><option>UPI</option><option>${address?"Cash on delivery":"Card"}</option></select></p><p id="msg" role="status"></p><button class="go" id="pay" data-a="${address?1:""}">${address?"Place demo order":"Pay ₹149 (demo)"}</button>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.r)recipe(R[d.r]);
+else if(d.m){meal=d.m;draw()}
+else if(d.p){have.has(d.p)?have.delete(d.p):have.add(d.p);b.setAttribute("aria-pressed",have.has(d.p))}
+else if(d.add){cart.push({n:R[d.add].n,s:+$("home").value});drawCart();b.textContent="Added to delivery";b.disabled=true}
+else if(d.x){cart.splice(d.x,1);drawCart()}
+else if(b.id=="shuffle"){turn++;draw()}
+else if(b.id=="close")$("dlg").close();
+else if(b.id=="plus")checkout("Apni Thali Plus");
+else if(b.id=="order")checkout("Delivery details",true);
+else if(b.id=="pay"){if(d.a&&(!$("nm").value.trim()||!/\b800\s?\d{3}\b/.test($("ad").value))){$("msg").textContent="Add your name and a Patna address with an 800xxx pincode. We deliver only in Patna.";return}$("msg").textContent="Demo complete. No money was taken and nothing will be delivered.";b.disabled=true;if(d.a){cart=[];drawCart()}}
+else if(b.id=="gen"){const hit=R.filter(ok).map(r=>({r,m:[...have].filter(x=>r.ing.join(" ").toLowerCase().includes(x))})).filter(o=>o.m.length).sort((a,b)=>b.m.length-a.m.length).slice(0,3);
+$("genout").innerHTML=hit.map(o=>card(o.r,`<span>Uses your ${o.m.join(", ")}</span>`)).join("")||`<p>${have.size?"Nothing matches these with your filters. Pick another ingredient or relax a filter.":"Pick at least one ingredient first."}</p>`}
+});
+document.addEventListener("change",e=>{if(["health","diet","home","nd"].includes(e.target.id)){if($("diet").value=="n"&&e.target.id=="diet")turn=0;$("genout").innerHTML="";draw()}});
+draw();drawCart();
+const CITIES=["Gaya","Muzaffarpur","Bhagalpur","Darbhanga","Ranchi"];
+$("cities").innerHTML=CITIES.map(c=>`<button data-c="${c}" aria-pressed="false">${c}</button>`).join("");
+(async()=>{
+const off=()=>{$("tally").textContent="Voting isn’t available in this view. Sign in to Claude to vote.";$("cities").hidden=$("other").hidden=true};
+try{
+const db=await claude.use("db"),user=await claude.use("user");
+const id=user&&await user.id();if(!db||!id)return off();
+const vote=async c=>{c=c.trim().slice(0,30);if(!c)return;try{await db.doc("votes/"+id).set({city:c})}catch(e){$("tally").textContent="Your vote wasn’t saved. You may only have view access."}};
+$("cities").onclick=e=>{const c=e.target.dataset.c;if(c)vote(c)};
+$("other").onkeydown=e=>{if(e.key=="Enter"){vote(e.target.value);e.target.value=""}};
+db.collection("votes").onSnapshot(q=>{const n=new Map;let mine="";q.docs.forEach(d=>{const c=String(d.data().city||"").slice(0,30),k=c.toLowerCase();if(!c)return;const o=n.get(k)||{c,v:0};o.v++;n.set(k,o);if(d.id==id)mine=k});
+$("tally").replaceChildren(...[...n.values()].sort((a,b)=>b.v-a.v).map(o=>{const p=document.createElement("div");p.textContent=`${o.c}: ${o.v} vote${o.v>1?"s":""}${o.c.toLowerCase()==mine?" (yours)":""}`;return p}));
+if(!n.size)$("tally").textContent="No votes yet. Cast the first one.";
+document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c.toLowerCase()==mine))},off);
+}catch(e){off()}
+})();
+</script>
+</body>
+</html>
