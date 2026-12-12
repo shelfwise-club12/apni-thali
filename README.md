@@ -1,1 +1,0 @@
-# apni-thali
